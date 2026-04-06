@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мэргэжил Олох Тест</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+  :root{--bg:#0d0f1a;--surface:#161827;--card:#1e2035;--accent:#f0c060;--accent2:#7b8ff7;--accent3:#f07080;--text:#e8eaf6;--muted:#8890b8;--border:#2a2f52;--radius:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background-image:radial-gradient(ellipse at 20% 20%,rgba(123,143,247,.12) 0%,transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(240,192,96,.08) 0%,transparent 55%)}
+  .container{max-width:720px;width:100%}
+  .screen{display:none;animation:fadeIn .5s ease}.screen.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .logo{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:48px;display:block}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,56px);font-weight:900;line-height:1.1;margin-bottom:20px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .subtitle{color:var(--muted);font-size:17px;line-height:1.7;max-width:520px;margin-bottom:40px;font-weight:300}
+  .info-pills{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+  .pill{background:var(--card);border:1px solid var(--border);padding:8px 18px;border-radius:100px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .pill span{font-size:16px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;border-radius:100px;font-size:16px;font-weight:600;cursor:pointer;border:none;transition:all .25s ease;font-family:'DM Sans',sans-serif}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#e0a830);color:#0d0f1a;box-shadow:0 8px 32px rgba(240,192,96,.25)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(240,192,96,.35)}
+  .btn-secondary{background:transparent;color:var(--muted);border:1px solid var(--border);padding:14px 28px;font-size:14px}
+  .btn-secondary:hover{background:var(--card);color:var(--text)}
+  .progress-wrap{display:flex;align-items:center;gap:16px;margin-bottom:40px}
+  .progress-bar-bg{flex:1;height:4px;background:var(--border);border-radius:4px;overflow:hidden}
+  .progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:4px;transition:width .5s ease}
+  .progress-label{font-size:13px;color:var(--muted);white-space:nowrap}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px;margin-bottom:24px;position:relative;overflow:hidden}
+  .q-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+  .q-number{font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+  .q-text{font-family:'Playfair Display',serif;font-size:clamp(18px,3vw,24px);font-weight:700;line-height:1.4;margin-bottom:32px}
+  .options{display:grid;gap:12px}
+  .option{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:18px 22px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:all .2s ease;font-size:15px;line-height:1.5;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400}
+  .option:hover{border-color:var(--accent2);background:rgba(123,143,247,.08);transform:translateX(4px)}
+  .option.selected{border-color:var(--accent);background:rgba(240,192,96,.08)}
+  .opt-letter{min-width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--muted);transition:all .2s;letter-spacing:0}
+  .option.selected .opt-letter{background:var(--accent);border-color:var(--accent);color:#0d0f1a}
+  .option:hover .opt-letter{border-color:var(--accent2);color:var(--accent2)}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .result-header{text-align:center;margin-bottom:40px}
+  .badge-big{display:inline-flex;align-items:center;justify-content:center;width:90px;height:90px;border-radius:24px;font-size:44px;background:var(--card);border:2px solid var(--accent);margin-bottom:24px;box-shadow:0 0 40px rgba(240,192,96,.15)}
+  .result-title{font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);font-weight:900;margin-bottom:8px}
+  .result-title span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .result-subtitle{color:var(--muted);font-size:15px;line-height:1.7;max-width:500px;margin:0 auto}
+  .categories{display:grid;gap:12px;margin-bottom:32px}
+  .cat-row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+  .cat-icon{font-size:22px;min-width:28px}
+  .cat-info{flex:1}
+  .cat-name{font-size:14px;font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+  .cat-pct{color:var(--accent)}
+  .cat-bar-bg{height:6px;background:var(--border);border-radius:6px;overflow:hidden}
+  .cat-bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
+  .careers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:36px}
+  .career-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:all .2s}
+  .career-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+  .career-card .icon{font-size:30px;margin-bottom:10px;display:block}
+  .career-card .name{font-size:14px;font-weight:600;line-height:1.4}
+  .career-card .match{font-size:12px;color:var(--accent);margin-top:4px}
+  .section-label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+  .restart-row{text-align:center;padding-top:8px}
+  @media(max-width:520px){.q-card{padding:24px 20px}.nav-row{flex-direction:column}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="screen active" id="screen-intro">
+    <span class="logo">✦ Мэргэжил Тодорхойлогч</span>
+    <h1>Таны <span>хамгийн тохирох</span> мэргэжлийг олъё</h1>
+    <p class="subtitle">25 асуултын тусламжтайгаар таны ур чадвар, сонирхол, зан чанарт нийцэх мэргэжлийн чиглэлийг тодорхойлно.</p>
+    <div class="info-pills">
+      <div class="pill"><span>⏱</span> 5–8 минут</div>
+      <div class="pill"><span>💬</span> 25 асуулт</div>
+      <div class="pill"><span>🎯</span> Хувийн үр дүн</div>
+    </div>
+    <button class="btn btn-primary" onclick="startTest()">Тест эхлэх →</button>
+  </div>
+  <div class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="progress-label" id="prog-label">1 / 25</span>
+    </div>
+    <div class="q-card">
+      <span class="q-number" id="q-number">АСУУЛТ 01</span>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="prevQ()">← Буцах</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()" disabled>Дараах →</button>
+    </div>
+  </div>
+  <div class="screen" id="screen-result">
+    <div class="result-header">
+      <div class="badge-big" id="r-icon"></div>
+      <div class="result-title">Таны үндсэн төрөл: <span id="r-type"></span></div>
+      <p class="result-subtitle" id="r-desc"></p>
+    </div>
+    <div class="section-label">Чадварын хэмжүүр</div>
+    <div class="categories" id="cat-list"></div>
+    <div class="section-label">Тохирох мэргэжлүүд</div>
+    <div class="careers-grid" id="careers"></div>
+    <div class="restart-row"><button class="btn btn-secondary" onclick="restart()">↺ Дахин тест өгөх</button></div>
+  </div>
+</div>
+<script>
+const CATS={tech:{label:'Технологи & Мэдээлэл зүй',color:'#7b8ff7',icon:'💻'},science:{label:'Шинжлэх ухаан & Судалгаа',color:'#60d4c8',icon:'🔬'},art:{label:'Урлаг & Бүтээлч байдал',color:'#f07080',icon:'🎨'},social:{label:'Нийгэм & Хүмүүстэй ажиллах',color:'#a8d87a',icon:'🤝'},biz:{label:'Бизнес & Удирдлага',color:'#f0c060',icon:'📊'},nature:{label:'Байгаль & Гар ажиллагаа',color:'#60b8f0',icon:'🌿'}};
+const QS=[{q:'Чөлөөт цагаараа юу хийхийг илүүд үздэг вэ?',opts:[{t:'Кодлох, програм хийх, тоглоом тоглох',c:'tech'},{t:'Ном унших, судлах, лаборатори туршилт хийх',c:'science'},{t:'Зурах, дизайн, хөгжим, бичих',c:'art'},{t:'Найз нөхөдтэйгөө ярилцах, арга хэмжээ зохион байгуулах',c:'social'}]},{q:'Та ямар төрлийн ажлыг хамгийн сонирхолтой гэж үздэг вэ?',opts:[{t:'Систем бүтээх, алгоритм боловсруулах',c:'tech'},{t:'Асуудлыг шинжлэх, судалгаа хийх',c:'science'},{t:'Бүтээгч, урлаг, контент хийх',c:'art'},{t:'Багийг удирдах, төслийг зохицуулах',c:'biz'}]},{q:'Таны хүч чадал юу вэ гэж боддог вэ?',opts:[{t:'Логик сэтгэлгээ ба математик',c:'tech'},{t:'Нарийн ширийнийг анзаарах, шинжлэх',c:'science'},{t:'Бүтээлч, өвөрмөц санаа гаргах',c:'art'},{t:'Харилцах, хүмүүсийг идэвхжүүлэх',c:'social'}]},{q:'Хамгийн сонирхолтой хичээл аль нь байсан бэ?',opts:[{t:'Математик, Физик, Информатик',c:'tech'},{t:'Биологи, Хими, Газар зүй',c:'science'},{t:'Урлаг, Хөгжим, Утга зохиол',c:'art'},{t:'Эдийн засаг, Нийгмийн ухаан',c:'biz'}]},{q:'Хэрэв та хамт олонтойгоо ажиллаж байвал ямар үүрэг гүйцэтгэхийг хүсэх вэ?',opts:[{t:'Техникийн мэргэжилтэн — хэрэгслийг бүтээнэ',c:'tech'},{t:'Шинжээч — судалгаа, мэдээлэл дүн шинжилгээ хийнэ',c:'science'},{t:'Дизайнер/контент — харааны бүтцийг зохино',c:'art'},{t:'Удирдагч — багийн зохицуулалтыг хийнэ',c:'biz'}]},{q:'Та хоёр сарын амралттай бол юу хийх вэ?',opts:[{t:'Шинэ програм эсвэл вэб сайт хийх',c:'tech'},{t:'Шинжлэх ухааны номнууд уншиж, курс дуусгах',c:'science'},{t:'Урлагийн бүтээл хийх эсвэл аялал хийж гэрэл зургаа авах',c:'art'},{t:'Байгальд аялж, ойн замаар явах, тариалах',c:'nature'}]},{q:'Хамгийн сэтгэл ханамж өгөх зүйл юу вэ?',opts:[{t:'Програм ажиллахад ороход',c:'tech'},{t:'Шинэ зүйл нээж олоход',c:'science'},{t:'Бүтээлийг минь хүмүүс үзэж талархахад',c:'art'},{t:'Хэнд нэгэнд туслаад баярлуулахад',c:'social'}]},{q:'Та ажлаа хэрхэн хийхийг илүүд үздэг вэ?',opts:[{t:'Тооцоолол, код бичиж ганцаараа',c:'tech'},{t:'Лаборатори, судалгааны баг дотор',c:'science'},{t:'Уран бүтээлийн уур амьсгалтай орчинд',c:'art'},{t:'Клиент/хэрэглэгчтэй шууд харьцаж',c:'social'}]},{q:'Аль үйл явдал таныг хамгийн их урамшуулдаг вэ?',opts:[{t:'Шинэ технологийн шинэчлэл гарахад',c:'tech'},{t:'Шинжлэх ухааны томоохон нээлтийг уншихад',c:'science'},{t:'Гайхалтай урлагийн бүтээл, кино үзэхэд',c:'art'},{t:'Нийгэмд ач тус болох зүйл хийхэд',c:'social'}]},{q:'Та асуудалтай тулгарахад юун дээр анхаардаг вэ?',opts:[{t:'Алхам алхмаар дүн шинжилгээ хийнэ',c:'science'},{t:'Шинэ, бүтээлч шийдэл хайна',c:'art'},{t:'Хүмүүсийн саналыг сонсоно',c:'social'},{t:'Тоо, мэдэгдэл дээр үндэслэнэ',c:'tech'}]},{q:'Та хэдэн жилийн дараа ямар ажилд байхыг хүсэх вэ?',opts:[{t:'IT компанид ахлах инженер',c:'tech'},{t:'Судалгааны институтад эрдэмтэн',c:'science'},{t:'Бүтээлч студид дизайнер/найруулагч',c:'art'},{t:'Компанийн менежер эсвэл гишүүд',c:'biz'}]},{q:'Танд хамгийн ойрхон байдаг зүйл аль нь вэ?',opts:[{t:'Шинэ алгоритм, логик бодлого бодох',c:'tech'},{t:'Лабораторид туршилт хийх',c:'science'},{t:'Бяцхан эссэ, яруу найраг бичих',c:'art'},{t:'Тайлан боловсруулж стратеги гаргах',c:'biz'}]},{q:'Хэрэв таны найзуудаас асуувал таныг хэрхэн тодорхойлох вэ?',opts:[{t:'Ухаалаг, технологи мэргэжилтэн',c:'tech'},{t:'Сониуч, судлаачийн зан чанартай',c:'science'},{t:'Бүтээлч, урлагт авьяастай',c:'art'},{t:'Нийтэч, харилцаа сайтай',c:'social'}]},{q:'Ажил хайхдаа юуг хамгийн чухалд тооцдог вэ?',opts:[{t:'Цалин, материаллаг тогтвортой байдал',c:'biz'},{t:'Сурч мэдэх боломж',c:'science'},{t:'Бүтээлч эрх чөлөө',c:'art'},{t:'Нийгэмд хувь нэмэр оруулах',c:'social'}]},{q:'Та аль орчинд сайн ажилладаг вэ?',opts:[{t:'Компьютерийн өмнө, ганцаараа',c:'tech'},{t:'Нам гүм, тайван лаборатори',c:'science'},{t:'Завгүй, бүтээлч студи',c:'art'},{t:'Байгаль, гадаа орчин',c:'nature'}]},{q:'Та шинэ юм сурахдаа аль аргыг хүсэх вэ?',opts:[{t:'Онлайн курс, видео хичээл',c:'tech'},{t:'Ном унших, нийтлэл судлах',c:'science'},{t:'Туршиж үзэх, практикаар суралцах',c:'art'},{t:'Мэргэжилтнээс шууд сонсох',c:'social'}]},{q:'Өдөрт хамгийн их цаг зарцуулдаг зүйл аль вэ?',opts:[{t:'Интернет, технологийн мэдээ',c:'tech'},{t:'Судалгаа, вики',c:'science'},{t:'Уран бүтээл, дизайн, видео',c:'art'},{t:'Нийгмийн сүлжээнд найзуудтай',c:'social'}]},{q:'Та хамгийн аль мэдлэгийг өргөжүүлэхийг хүсэх вэ?',opts:[{t:'Хиймэл оюун ухаан, програмчлал',c:'tech'},{t:'Биотехнологи, физик',c:'science'},{t:'Уран зураг, дизайн онол',c:'art'},{t:'Маркетинг, бизнесийн стратеги',c:'biz'}]},{q:'Баг удирдах тухайд та юу боддог вэ?',opts:[{t:'Сонирхолтой, хүмүүсийг чиглүүлэхэд дуртай',c:'biz'},{t:'Тэгтэл биш, ганцаараа ажиллахыг илүүд үздэг',c:'tech'},{t:'Хамтарч бүтээх хэрэгтэй',c:'art'},{t:'Сайн менторинг хийж чадна',c:'social'}]},{q:'Та ажлын байрны хамгийн том хүсэл тэмүүлэл тань юу вэ?',opts:[{t:'Ертөнцийн технологийг ахиулах',c:'tech'},{t:'Шинэ мэдлэг нээж нийгэмд хувь нэмэр оруулах',c:'science'},{t:'Хүмүүсийн амьдралд гоо сайхан авчрах',c:'art'},{t:'Олон хүнд ажлын байр, орлого бий болгох',c:'biz'}]},{q:'Та ямар асуудлыг шийдвэрлэхийг хүсэх вэ?',opts:[{t:'Кибер аюулгүй байдал, өгөгдлийн хамгаалалт',c:'tech'},{t:'Уур амьсгалын өөрчлөлт, байгаль орчин',c:'nature'},{t:'Боловсрол, эрүүл мэнд',c:'social'},{t:'Ядуурал, эдийн засаг',c:'biz'}]},{q:'Хамгийн сайхан гэж санагдах ажлын мөч?',opts:[{t:'Кодын алдааг засаад систем ажилласан',c:'tech'},{t:'Судалгааны үр дүн гарч тайлан бэлэн болсон',c:'science'},{t:'Бүтээлийг олон нийт хүлээн авч магтсан',c:'art'},{t:'Зөвлөгөө өгснөөр хэн нэгэн амжилтад хүрсэн',c:'social'}]},{q:'Та ирээдүйд байгаль, гадаа орчинд ажиллахыг хүсэх үү?',opts:[{t:'Тийм, байгалийг хайрладаг',c:'nature'},{t:'Хааяа л сайн',c:'science'},{t:'Тэгтэл биш, дотоод орчин дуртай',c:'tech'},{t:'Хаана ч сайн',c:'biz'}]},{q:'Хэрэв та ном бичнэ гэвэл ямар сэдвээр бичих вэ?',opts:[{t:'Технологийн ирээдүй, AI',c:'tech'},{t:'Шинжлэх ухааны нээлт, судалгаа',c:'science'},{t:'Роман, яруу найраг, урлаг',c:'art'},{t:'Бизнесийн стратеги, амжилтын нууц',c:'biz'}]},{q:'Таны мөрөөдлийн ажлын газар?',opts:[{t:'Google, Microsoft, Startup',c:'tech'},{t:'Их сургууль, судалгааны байгууллага',c:'science'},{t:'Уран бүтээлийн студи, медиа компани',c:'art'},{t:'Өөрийн бизнес, startup эхлүүлэх',c:'biz'}]},{q:'Таны амьдралын зорилго?',opts:[{t:'Инновац бий болгож технологи дэвшүүлэх',c:'tech'},{t:'Шинжлэх ухаанд хувь нэмэр оруулах',c:'science'},{t:'Дэлхийг илүү гоё, бүтээлч болгох',c:'art'},{t:'Хүмүүст туслах, нийгмийг сайжруулах',c:'social'}]}];
+const TYPES={tech:{icon:'💻',label:'Технологийн Мэргэжилтэн',desc:'Та логик сэтгэлгээ, техникийн шийдлүүдэд хүчтэй. Кодлох, систем бүтээх, алгоритм боловсруулах — таны авьяас энд гялалзана.',careers:[{n:'Програм хангамжийн инженер',i:'⚙️',m:95},{n:'Мэдээллийн аюулгүй байдалын мэргэжилтэн',i:'🔐',m:88},{n:'AI / Машин сургалтын инженер',i:'🤖',m:91},{n:'Мэдээллийн сангийн администратор',i:'🗃️',m:82},{n:'Системийн архитект',i:'🏗️',m:85},{n:'IT менежер',i:'📡',m:78}]},science:{icon:'🔬',label:'Судлаач & Шинжээч',desc:'Та сониуч зан, аналитик сэтгэлгээтэй. Нарийн судалгаа, мэдлэгийн гүн рүү нэвтрэх — танд тохирсон ертөнц.',careers:[{n:'Биологч / Биотехнологийн судлаач',i:'🧬',m:93},{n:'Физикч',i:'⚛️',m:89},{n:'Хими инженер',i:'🧪',m:85},{n:'Мэдээлэл шинжилгээч (Data Analyst)',i:'📈',m:91},{n:'Эдийн засгийн судлаач',i:'📉',m:80},{n:'Эмч / Эрүүл мэндийн мэргэжилтэн',i:'🩺',m:83}]},art:{icon:'🎨',label:'Бүтээлч Зохиолч',desc:'Таны бүтээлч авьяас ба гоо зүйн мэдрэмж маш хүчтэй. Та дизайн, урлаг, контент бүтээн дэлхийд нөлөөлж чадна.',careers:[{n:'График дизайнер',i:'🖌️',m:95},{n:'UX/UI дизайнер',i:'📱',m:90},{n:'Видео найруулагч / Эдитор',i:'🎬',m:88},{n:'Контент бүтээгч / Блогер',i:'✍️',m:85},{n:'Хөгжмийн зохиолч',i:'🎵',m:82},{n:'Гэрэл зурагчин',i:'📷',m:84}]},social:{icon:'🤝',label:'Нийгмийн Зүтгэлтэн',desc:'Та хүмүүстэй ажиллахдаа гайхалтай. Эмпати, харилцааны чадвар, манлайлал — нийгэмд хувь нэмрээ оруулах цаг нь ирлээ.',careers:[{n:'Сэтгэл зүйч / Зөвлөх',i:'💬',m:94},{n:'Сургагч / Багш',i:'📚',m:91},{n:'HR менежер',i:'👥',m:87},{n:'Нийгмийн ажилтан',i:'❤️',m:89},{n:'Олон нийтийн харилцааны мэргэжилтэн',i:'📣',m:83},{n:'Эрүүл мэндийн зөвлөгч',i:'🏥',m:85}]},biz:{icon:'📊',label:'Бизнесийн Удирдагч',desc:'Та стратегийн сэтгэлгээ, удирдлагын чадвартай. Бизнесийн ертөнцөд та тэргүүлэх байр сууриа эзлэх бүрэн боломжтой.',careers:[{n:'Бизнесийн шинжилгээч',i:'📋',m:93},{n:'Маркетингийн менежер',i:'🎯',m:90},{n:'Санхүүгийн мэргэжилтэн',i:'💰',m:87},{n:'Startup үүсгэн байгуулагч',i:'🚀',m:88},{n:'Борлуулалтын менежер',i:'🤑',m:82},{n:'Хөрөнгө оруулалтын шинжилгээч',i:'📑',m:85}]},nature:{icon:'🌿',label:'Байгальт Мэргэжилтэн',desc:'Та байгальтай нягт холбоотой, гар ажиллагаа, гадаа орчинд хүч авдаг хүн. Байгалийн ертөнц таныг дуудаж байна.',careers:[{n:'Ойн аж ахуйн инженер',i:'🌲',m:92},{n:'Экологич / Байгаль хамгаалагч',i:'♻️',m:90},{n:'Газар тариалангийн инженер',i:'🌾',m:87},{n:'Байгаль орчны мэргэжилтэн',i:'🌍',m:89},{n:'Амьтан судлаач',i:'🦁',m:84},{n:'Аяллын хөтөч',i:'🗺️',m:80}]}};
+let cur=0,answers=new Array(QS.length).fill(null);
+function startTest(){show('screen-quiz');renderQ()}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function renderQ(){const q=QS[cur];const pct=Math.round((cur/QS.length)*100);document.getElementById('prog-fill').style.width=pct+'%';document.getElementById('prog-label').textContent=(cur+1)+' / '+QS.length;document.getElementById('q-number').textContent='АСУУЛТ '+String(cur+1).padStart(2,'0');document.getElementById('q-text').textContent=q.q;const letters=['A','B','C','D'];const opts=document.getElementById('options');opts.innerHTML='';q.opts.forEach((o,i)=>{const btn=document.createElement('button');btn.className='option'+(answers[cur]===i?' selected':'');btn.innerHTML=`<span class="opt-letter">${letters[i]}</span><span>${o.t}</span>`;btn.onclick=()=>select(i);opts.appendChild(btn)});document.getElementById('btn-prev').style.visibility=cur===0?'hidden':'visible';document.getElementById('btn-next').disabled=answers[cur]===null;document.getElementById('btn-next').textContent=cur===QS.length-1?'Үр дүн харах ✨':'Дараах →'}
+function select(i){answers[cur]=i;document.querySelectorAll('.option').forEach((o,idx)=>{o.classList.toggle('selected',idx===i)});document.getElementById('btn-next').disabled=false}
+function nextQ(){if(cur<QS.length-1){cur++;renderQ()}else showResult()}
+function prevQ(){if(cur>0){cur--;renderQ()}}
+function showResult(){const scores={tech:0,science:0,art:0,social:0,biz:0,nature:0};answers.forEach((a,qi)=>{if(a!==null)scores[QS[qi].opts[a].c]++});const total=QS.length;const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);const winner=sorted[0][0];const t=TYPES[winner];document.getElementById('r-icon').textContent=t.icon;document.getElementById('r-type').textContent=t.label;document.getElementById('r-desc').textContent=t.desc;const catList=document.getElementById('cat-list');catList.innerHTML='';sorted.forEach(([key,val])=>{const pct=Math.round((val/total)*100);const cat=CATS[key];const row=document.createElement('div');row.className='cat-row';row.innerHTML=`<span class="cat-icon">${cat.icon}</span><div class="cat-info"><div class="cat-name"><span>${cat.label}</span><span class="cat-pct">${pct}%</span></div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:0%;background:${cat.color}"></div></div></div>`;catList.appendChild(row);setTimeout(()=>row.querySelector('.cat-bar-fill').style.width=pct+'%',100)});const careersEl=document.getElementById('careers');careersEl.innerHTML='';t.careers.forEach(c=>{const card=document.createElement('div');card.className='career-card';card.innerHTML=`<span class="icon">${c.i}</span><div class="name">${c.n}</div><div class="match">${c.m}% тохирол</div>`;careersEl.appendChild(card)});show('screen-result')}
+function restart(){cur=0;answers=new Array(QS.length).fill(null);show('screen-intro')}
+</script>
+</body>
+</html>
